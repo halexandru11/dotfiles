@@ -40,4 +40,4 @@ setup_neovim() {
 	esac
 }
 
-setup_neovim $@
+setup_neovim "$@"

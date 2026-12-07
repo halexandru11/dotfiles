@@ -45,4 +45,4 @@ install_packages() {
   curl -fsSL https://get.pnpm.io/install.sh | sh -
 }
 
-install_packages $@
+install_packages "$@"
