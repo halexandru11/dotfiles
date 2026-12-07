@@ -22,8 +22,9 @@ require("tokyonight").setup({
 	styles = {
 		comments = { italic = false }, -- Disable italics in comments
 	},
+	transparent = false,
 })
-vim.cmd.colorscheme("tokyonight-night")
+vim.cmd.colorscheme("tokyonight-moon")
 
 -- Highlight todo, notes, etc in comments
 vim.pack.add({ Gh("folke/todo-comments.nvim") })

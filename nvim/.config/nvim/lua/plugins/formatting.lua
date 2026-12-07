@@ -10,7 +10,11 @@ require("conform").setup({
 		if disabled_filetypes[vim.bo[bufnr].filetype] then
 			return nil
 		else
-			return { timeout_ms = 500 }
+			return {
+				lsp_fallback = true,
+				async = false,
+				timeout_ms = 500,
+			}
 		end
 	end,
 	default_format_opts = {
@@ -24,6 +28,20 @@ require("conform").setup({
 		--
 		-- You can use 'stop_after_first' to run the first available formatter from the list
 		-- javascript = { "prettierd", "prettier", stop_after_first = true },
+		javascript = { "biome" },
+		typescript = { "biome" },
+		javascriptreact = { "biome" },
+		typescriptreact = { "biome" },
+		css = { "biome" },
+		html = { "biome" },
+		json = { "biome" },
+		yaml = { "biome" },
+		markdown = { "markdownlint" },
+	},
+	formatters = {
+		biome = {
+			append_args = { "--write" },
+		},
 	},
 })
 
