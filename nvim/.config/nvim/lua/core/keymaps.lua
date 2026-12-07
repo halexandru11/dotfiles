@@ -48,6 +48,15 @@ vim.keymap.set("v", "p", '"_dP', opts()) -- paste without yanking
 vim.keymap.set("n", "x", '"_x', opts()) -- delete single character without yanking
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], opts("Copy to system clipboard"))
 vim.keymap.set({ "n", "v" }, "<leader>Y", [["+Y]], opts("Copy to system clipboard"))
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+	group = vim.api.nvim_create_augroup("ClipboardYankNotification", { clear = true }),
+	callback = function()
+		if vim.v.event.operator == "y" and vim.v.event.regname == "+" then
+			vim.notify("Copied to Clipboard")
+		end
+	end,
+})
 vim.keymap.set(
 	"n",
 	"<leader>rr",
